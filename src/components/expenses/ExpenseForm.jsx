@@ -1,6 +1,14 @@
-import { ArrowRightIcon, NoteIcon, WalletIcon } from "../Icons.jsx";
+import { AlertIcon, ArrowRightIcon, NoteIcon, WalletIcon } from "../Icons.jsx";
 
-export default function ExpenseForm({ form, dateLabel, onChange, onSubmit, onReset }) {
+export default function ExpenseForm({
+  form,
+  dateLabel,
+  onChange,
+  onSubmit,
+  onReset,
+  saving = false,
+  error = "",
+}) {
   return (
     <section className="expense-form-panel panel" aria-labelledby="expense-form-title">
       <div className="panel-heading">
@@ -27,6 +35,7 @@ export default function ExpenseForm({ form, dateLabel, onChange, onSubmit, onRes
               required
               value={form.name}
               onChange={onChange}
+              disabled={saving}
             />
           </div>
         </div>
@@ -49,6 +58,7 @@ export default function ExpenseForm({ form, dateLabel, onChange, onSubmit, onRes
               required
               value={form.amount}
               onChange={onChange}
+              disabled={saving}
             />
           </div>
         </div>
@@ -67,15 +77,29 @@ export default function ExpenseForm({ form, dateLabel, onChange, onSubmit, onRes
               maxLength="240"
               value={form.note}
               onChange={onChange}
+              disabled={saving}
             />
           </div>
         </div>
 
+        {error ? (
+          <div className="form-error" role="alert">
+            <AlertIcon />
+            <span>{error}</span>
+          </div>
+        ) : null}
+
         <div className="form-actions">
-          <button className="button button-quiet" type="reset">Bersihkan</button>
-          <button className="button button-primary" type="submit">
-            <span>Simpan pengeluaran</span>
-            <ArrowRightIcon />
+          <button className="button button-quiet" type="reset" disabled={saving}>
+            Bersihkan
+          </button>
+          <button className="button button-primary" type="submit" disabled={saving}>
+            <span>{saving ? "Menyimpan..." : "Simpan pengeluaran"}</span>
+            {saving ? (
+              <span className="spinner spinner-light spinner-sm" aria-hidden="true" />
+            ) : (
+              <ArrowRightIcon />
+            )}
           </button>
         </div>
       </form>

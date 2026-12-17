@@ -7,7 +7,6 @@ import TodayCard from "../components/TodayCard.jsx";
 import { ChartIcon } from "../components/Icons.jsx";
 import { isToday } from "../lib/format.js";
 import { calculateTotal, getService } from "../lib/pricing.js";
-import { createId } from "../lib/storage.js";
 
 const INITIAL_FORM = {
   customerName: "",
@@ -20,6 +19,8 @@ const INITIAL_FORM = {
 export default function KasirPage({ orders, onSaveOrder, showToast }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [savedOrder, setSavedOrder] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
 
   const service = getService(form.service);
   const parsedWeight = Number.parseFloat(form.weight);
@@ -41,28 +42,54 @@ export default function KasirPage({ orders, onSaveOrder, showToast }) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
     setSavedOrder(null);
+    if (formError) setFormError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!details.name || (isDelivery && !details.address) || details.weight <= 0) return;
+    if (saving) return;
 
-    const order = {
-      ...details,
-      id: createId("BL"),
-      createdAt: new Date().toISOString(),
-      collected: false,
-      collectedAt: null,
-    };
+    if (!details.name) {
+      setFormError("Nama pelanggan wajib diisi.");
+      return;
+    }
+    if (isDelivery && !details.address) {
+      setFormError("Alamat pengantaran wajib diisi untuk metode Antar.");
+      return;
+    }
+    if (!Number.isFinite(parsedWeight) || parsedWeight < 0.1 || parsedWeight > 500) {
+      setFormError("Berat pakaian harus antara 0.1 sampai 500 kg.");
+      return;
+    }
 
-    onSaveOrder(order);
-    setSavedOrder(order);
-    showToast(`Pesanan ${order.id} berhasil disimpan.`);
+    setSaving(true);
+    setFormError("");
+    setSavedOrder(null);
+
+    try {
+      const order = await onSaveOrder({
+        name: details.name,
+        method: form.method,
+        address: isDelivery ? details.address : "",
+        weight: parsedWeight,
+        serviceKey: form.service,
+      });
+      setSavedOrder(order);
+      showToast(`Pesanan ${order.id} berhasil disimpan.`);
+    } catch (error) {
+      const message = error?.message || "Gagal menyimpan pesanan. Silakan coba lagi.";
+      setFormError(message);
+      showToast(message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleReset = () => {
+    if (saving) return;
     setForm(INITIAL_FORM);
     setSavedOrder(null);
+    setFormError("");
   };
 
   const handlePrint = () => {
@@ -98,6 +125,8 @@ export default function KasirPage({ orders, onSaveOrder, showToast }) {
           onChange={handleChange}
           onSubmit={handleSubmit}
           onReset={handleReset}
+          saving={saving}
+          error={formError}
         />
 
         <aside className="receipt-column">

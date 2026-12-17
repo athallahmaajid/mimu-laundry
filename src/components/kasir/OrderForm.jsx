@@ -2,6 +2,7 @@ import { SERVICE_OPTIONS } from "../../data/services.js";
 import { formatCurrency } from "../../lib/format.js";
 import { getPriceNote, getRateLabel } from "../../lib/pricing.js";
 import {
+  AlertIcon,
   ArrowRightIcon,
   ChevronDownIcon,
   DeliveryIcon,
@@ -16,7 +17,16 @@ const METHODS = [
   { value: "Antar", title: "Antar", subtitle: "Kirim ke alamat", icon: DeliveryIcon, id: "method-delivery" },
 ];
 
-export default function OrderForm({ form, service, total, onChange, onSubmit, onReset }) {
+export default function OrderForm({
+  form,
+  service,
+  total,
+  onChange,
+  onSubmit,
+  onReset,
+  saving = false,
+  error = "",
+}) {
   const isDelivery = form.method === "Antar";
   const addressLabel = isDelivery ? "Alamat pengantaran" : "Alamat penjemputan";
   const addressHint = isDelivery
@@ -51,6 +61,7 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
               maxLength="80"
               value={form.customerName}
               onChange={onChange}
+              disabled={saving}
             />
           </div>
         </div>
@@ -73,6 +84,7 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
                     value={value}
                     checked={selected}
                     onChange={onChange}
+                    disabled={saving}
                   />
                   <span className="option-icon" aria-hidden="true">
                     <Icon />
@@ -104,6 +116,7 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
               maxLength="240"
               value={form.address}
               onChange={onChange}
+              disabled={!isDelivery || saving}
             />
           </div>
           <small className="field-hint" id="address-hint">{addressHint}</small>
@@ -128,6 +141,7 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
                 required
                 value={form.weight}
                 onChange={onChange}
+                disabled={saving}
               />
               <span className="input-suffix">kg</span>
             </div>
@@ -137,7 +151,7 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
               Jenis jasa <span className="required-marker">*</span>
             </label>
             <div className="select-wrap">
-              <select id="service" name="service" required value={form.service} onChange={onChange}>
+              <select id="service" name="service" required value={form.service} onChange={onChange} disabled={saving}>
                 {SERVICE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -157,11 +171,24 @@ export default function OrderForm({ form, service, total, onChange, onSubmit, on
         </div>
         <p className="price-note" id="price-note">{getPriceNote(service)}</p>
 
+        {error ? (
+          <div className="form-error" role="alert">
+            <AlertIcon />
+            <span>{error}</span>
+          </div>
+        ) : null}
+
         <div className="form-actions">
-          <button className="button button-quiet" type="reset">Bersihkan</button>
-          <button className="button button-primary" type="submit">
-            <span>Simpan &amp; buat bon</span>
-            <ArrowRightIcon />
+          <button className="button button-quiet" type="reset" disabled={saving}>
+            Bersihkan
+          </button>
+          <button className="button button-primary" type="submit" disabled={saving}>
+            <span>{saving ? "Menyimpan..." : "Simpan & buat bon"}</span>
+            {saving ? (
+              <span className="spinner spinner-light spinner-sm" aria-hidden="true" />
+            ) : (
+              <ArrowRightIcon />
+            )}
           </button>
         </div>
       </form>

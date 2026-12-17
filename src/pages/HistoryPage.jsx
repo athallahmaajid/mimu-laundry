@@ -3,16 +3,11 @@ import PageFooter from "../components/PageFooter.jsx";
 import TodayCard from "../components/TodayCard.jsx";
 import { ClockIcon } from "../components/Icons.jsx";
 
-export default function HistoryPage({ orders, onToggleCollected, showToast }) {
+export default function HistoryPage({ orders, onToggleCollected, pendingOrderIds }) {
   const pendingCount = orders.filter((order) => !order.collected).length;
 
   const handleToggleCollected = (order, collected) => {
     onToggleCollected(order.id, collected);
-    showToast(
-      collected
-        ? "Pesanan ditandai sudah diambil."
-        : "Status pesanan diubah menjadi belum diambil.",
-    );
   };
 
   return (
@@ -30,9 +25,13 @@ export default function HistoryPage({ orders, onToggleCollected, showToast }) {
         />
       </section>
 
-      <OrderHistoryList orders={orders} onToggleCollected={handleToggleCollected} />
+      <OrderHistoryList
+        orders={orders}
+        onToggleCollected={handleToggleCollected}
+        pendingOrderIds={pendingOrderIds}
+      />
 
-      <PageFooter note="Status pengambilan tersimpan di perangkat ini." />
+      <PageFooter note="Status pengambilan tersimpan di server." />
     </div>
   );
 }

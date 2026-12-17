@@ -1,4 +1,11 @@
-import { BrandIcon, CashierIcon, ExpenseIcon, HistoryIcon } from "./Icons.jsx";
+import {
+  BrandIcon,
+  CashierIcon,
+  ExpenseIcon,
+  HistoryIcon,
+  LogoutIcon,
+} from "./Icons.jsx";
+import { getEmail, getUserInitial, getUserName } from "../lib/user.js";
 
 const NAV_ITEMS = [
   { page: "kasir-page", label: "Kasir Laundry", Icon: CashierIcon, showDot: true },
@@ -6,7 +13,11 @@ const NAV_ITEMS = [
   { page: "history-page", label: "History", Icon: HistoryIcon },
 ];
 
-export default function Sidebar({ activePage, onNavigate }) {
+export default function Sidebar({ activePage, onNavigate, user, onLogout }) {
+  const displayName = getUserName(user);
+  const email = getEmail(user);
+  const initial = getUserInitial(user);
+
   return (
     <aside className="sidebar" aria-label="Navigasi admin">
       <a
@@ -60,12 +71,20 @@ export default function Sidebar({ activePage, onNavigate }) {
           </p>
         </div>
         <div className="profile">
-          <div className="avatar">A</div>
+          <div className="avatar" aria-hidden="true">{initial}</div>
           <div className="profile-copy">
-            <strong>Admin Toko</strong>
-            <small>Administrator</small>
+            <strong title={displayName}>{displayName}</strong>
+            <small title={email || "Pengguna"}>{email || "Pengguna"}</small>
           </div>
-          <span className="profile-menu" aria-hidden="true">···</span>
+          <button
+            type="button"
+            className="profile-logout"
+            onClick={onLogout}
+            aria-label="Keluar dari akun"
+            title="Keluar"
+          >
+            <LogoutIcon />
+          </button>
         </div>
       </div>
     </aside>

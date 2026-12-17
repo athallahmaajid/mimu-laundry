@@ -8,7 +8,7 @@ export default function OrderHistoryPanel({ orders }) {
       <div className="history-heading">
         <div>
           <h2 id="history-heading">Pesanan tersimpan</h2>
-          <p>Riwayat transaksi di perangkat ini</p>
+          <p>Riwayat transaksi terbaru dari server</p>
         </div>
         <span id="history-count">{orders.length}</span>
       </div>

@@ -115,7 +115,7 @@ export default function AuthPage() {
 
   return (
     <main className="auth-page">
-      <section className="auth-showcase" aria-label="Tentang Bersih Studio">
+      <section className="auth-showcase" aria-label="Tentang Mimu Laundry">
         <div className="auth-showcase-glow auth-showcase-glow-top" aria-hidden="true" />
         <div className="auth-showcase-glow auth-showcase-glow-bottom" aria-hidden="true" />
 
@@ -124,7 +124,7 @@ export default function AuthPage() {
             <BrandIcon />
           </span>
           <span className="auth-brand-copy">
-            <strong>Bersih Studio</strong>
+            <strong>Mimu Laundry</strong>
             <small>LAUNDRY &amp; CARE</small>
           </span>
         </div>
@@ -152,7 +152,7 @@ export default function AuthPage() {
         </div>
 
         <p className="auth-showcase-foot">
-          © {new Date().getFullYear()} Bersih Studio · Laundry &amp; Care
+          © {new Date().getFullYear()} Mimu Laundry · Laundry &amp; Care
         </p>
       </section>
 
@@ -164,7 +164,7 @@ export default function AuthPage() {
             <p>
               {isRegister
                 ? "Daftarkan akun untuk mulai mencatat pesanan di server."
-                : "Gunakan email dan password akun Bersih Studio Anda."}
+                : "Gunakan email dan password akun Mimu Laundry Anda."}
             </p>
           </div>
 

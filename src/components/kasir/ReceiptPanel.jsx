@@ -29,7 +29,7 @@ export default function ReceiptPanel({ details, savedOrder, onPrint }) {
           <span className="receipt-logo" aria-hidden="true">
             <BrandIcon />
           </span>
-          <strong>Bersih Studio</strong>
+          <strong>Mimu Laundry</strong>
           <small>LAUNDRY &amp; CARE</small>
         </div>
         <div className="receipt-dash" />

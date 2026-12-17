@@ -1,4 +1,4 @@
-export const SESSION_STORAGE_KEY = "bersih-studio-session";
+export const SESSION_STORAGE_KEY = "mimu-laundry-session";
 
 const listeners = new Set();
 let storageListenerAttached = false;

@@ -23,7 +23,7 @@ export default function Sidebar({ activePage, onNavigate, user, onLogout }) {
       <a
         className="brand"
         href="#kasir-page"
-        aria-label="Bersih Studio, beranda"
+        aria-label="Mimu Laundry, beranda"
         onClick={(event) => {
           event.preventDefault();
           onNavigate("kasir-page");
@@ -33,7 +33,7 @@ export default function Sidebar({ activePage, onNavigate, user, onLogout }) {
           <BrandIcon />
         </span>
         <span className="brand-copy">
-          <strong>Bersih Studio</strong>
+          <strong>Mimu Laundry</strong>
           <small>LAUNDRY &amp; CARE</small>
         </span>
       </a>

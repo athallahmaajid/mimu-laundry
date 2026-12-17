@@ -1,4 +1,4 @@
-# Bersih Studio — Kasir Laundry
+# Mimu Laundry — Kasir Laundry
 
 Aplikasi kasir laundry berbasis React yang terhubung ke backend
 `https://laundry-backend-tan.vercel.app/` untuk mencatat pesanan, membuat bon,
@@ -28,7 +28,7 @@ URL backend dapat diatur lewat variabel lingkungan `VITE_API_BASE_URL`
 
 Semua endpoint data membutuhkan login. Pengguna mendaftar/masuk lewat halaman
 auth, lalu token akses disimpan di `localStorage` browser dengan kunci
-`bersih-studio-session`. Access token diperbarui otomatis memakai refresh token
+`mimu-laundry-session`. Access token diperbarui otomatis memakai refresh token
 saat kedaluwarsa atau saat server mengembalikan `401`.
 
 ## Fitur
